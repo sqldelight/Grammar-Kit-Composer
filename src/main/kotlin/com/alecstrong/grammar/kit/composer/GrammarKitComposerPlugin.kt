@@ -17,7 +17,6 @@ open class GrammarKitComposerPlugin : Plugin<Project> {
       project.configurations.register("grammar") {
         it.isCanBeResolved = true
         it.isCanBeConsumed = false
-        it.isVisible = false
         it.defaultDependencies {
           it.add(project.dependencies.create("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4"))
         }
@@ -58,6 +57,8 @@ open class GrammarKitComposerPlugin : Plugin<Project> {
           generateParserTask.group = "grammar"
 
           generateParserTask.classpath(grammar)
+
+          generateParserTask.systemProperty("idea.config.path", "some/non/existent/path")
         }
 
       project.pluginManager.withPlugin("org.gradle.java") {
